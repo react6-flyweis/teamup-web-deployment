@@ -3,13 +3,18 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const POSTER_IMAGE = '/assets/poster.jpeg';
 const SHOW_DELAY_MS = 3000;
+const POSTER_END_DATE = new Date('2027-01-01T02:00:00');
 
 const PosterPopup = () => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
+    if (Date.now() >= POSTER_END_DATE.getTime()) return;
+
     const timer = setTimeout(() => {
-      setIsVisible(true);
+      if (Date.now() < POSTER_END_DATE.getTime()) {
+        setIsVisible(true);
+      }
     }, SHOW_DELAY_MS);
 
     return () => clearTimeout(timer);
@@ -51,7 +56,7 @@ const PosterPopup = () => {
           onClick={handleClose}
         >
           <motion.div
-            className="relative max-w-md w-full max-h-[90vh] flex items-center justify-center"
+            className="relative max-w-md max-h-[90vh] flex items-center justify-center"
             initial={{ opacity: 0, scale: 0.9, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.92, y: 12 }}
@@ -70,7 +75,7 @@ const PosterPopup = () => {
             <img
               src={POSTER_IMAGE}
               alt="Team Up Pub & Play Zone New Year's Eve Celebration - $29.99 Limited Time Offer"
-              className="w-full h-auto max-h-[85vh] object-contain rounded-xl shadow-[0_25px_60px_rgba(0,0,0,0.65)] border border-white/15"
+              className="block w-auto h-auto max-w-full max-h-[85vh] rounded-xl shadow-[0_25px_60px_rgba(0,0,0,0.65)] border border-white/15"
             />
           </motion.div>
         </motion.div>
