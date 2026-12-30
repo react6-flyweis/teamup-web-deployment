@@ -1,6 +1,7 @@
 import React, { Suspense, lazy, useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import './index.css';
+import PosterPopup from './components/PosterPopup';
 
 // Lazy load components
 const Home = lazy(() => import('./components/Home/Home'));
@@ -71,8 +72,9 @@ const App = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
   return (
-    <Suspense fallback={<LoadingFallback />}>
-      <Routes>
+    <>
+      <Suspense fallback={<LoadingFallback />}>
+        <Routes>
         <Route path="/" element={<Home />} />
         {/* <Route path="/duckpin" element={<Duckpin />} /> */}
         {/* <Route path="/indoor" element={<IndoorMini />} /> */}
@@ -130,8 +132,10 @@ const App = () => {
         <Route path="/page/:slug" element={<DynamicContentPage />} />
         <Route path="/coming-soon" element={<ComingSoon />} />
         <Route path="*" element={<NotFound />} />
-      </Routes>
-    </Suspense>
+        </Routes>
+      </Suspense>
+      <PosterPopup />
+    </>
   );
 };
 
