@@ -19,6 +19,7 @@ const QueensNight = lazy(() => import('./components/GroupActivities/QueensNight'
 const KingsNight = lazy(() => import('./components/GroupActivities/KingsNight'));
 // const Baseball = lazy(() => import('./components/Choosegame/Baseball'));
 const FoodCombos = lazy(() => import('./components/GroupActivities/FoodCombos'));
+const FoodMenu = lazy(() => import('./components/BitesDrinks/FoodMenu'));
 // const Dance = lazy(() => import('./components/Choosegame/Dance'));
 // const Snooker = lazy(() => import('./components/Choosegame/Snooker'));
 const BookGames = lazy(() => import('./components/BookGames/BookGames'));
@@ -33,6 +34,7 @@ const Archerycart = lazy(() => import('./components/Cart/Archerycart'));
 const Dartscart = lazy(() => import('./components/Cart/Dartscart'));
 const Golfsimulatorcart = lazy(() => import('./components/Cart/Golfsimulatorcart'));
 const Drinks = lazy(() => import('./components/BitesDrinks/Drinks'));
+const DrinksMenu = lazy(() => import('./components/BitesDrinks/DrinksMenu'));
 const Corporatebooking = lazy(() => import('./components/Corporatebooking/Corporatebooking'));
 const Cookies = lazy(() => import('./components/Cookies'));
 const Terms = lazy(() => import('./components/Terms'));
@@ -49,8 +51,12 @@ const Shufflecart = lazy(() => import('./components/Cart/Shufflecart'));
 const Waiver = lazy(() => import('./components/Waiver'));
 const DynamicGame = lazy(() => import('./components/Choosegame/DynamicGame'));
 const DynamicActivity = lazy(() => import('./components/GroupActivities/DynamicActivity'));
+const DynamicContentPage = lazy(() => import('./components/DynamicContentPage'));
 const ComingSoon = lazy(() => import('./components/ComingSoon'));
 const NotFound = lazy(() => import('./components/NotFound'));
+const SocialEvents = lazy(() => import('./components/Events/SocialEvents'));
+const CorporateEvents = lazy(() => import('./components/Events/CorporateEvents'));
+
 
 
 const LoadingFallback = () => (
@@ -97,11 +103,16 @@ const App = () => {
         <Route path="/karaokecart" element={<Karaokecart />} />
         <Route path="/brunchcart" element={<Brunchcart />} /> */}
         {/* <Route path="/birthday" element={<BirthdayParties />} /> */}
-        <Route path="/street-food" element={<FoodCombos />} />
+        <Route path="/street-food" element={<FoodMenu />} />
+        <Route path="/street-food-combos" element={<FoodCombos />} />
         <Route path="/bookgames" element={<BookGames />} />
         <Route path="/cart" element={<Cart />} />
-        <Route path="/drinks-and-cocktails" element={<Drinks />} />
+        <Route path="/drinks-and-cocktails" element={<DrinksMenu />} />
+        <Route path="/drinks-and-cocktails-details" element={<Drinks />} />
+        <Route path="/social-events" element={<SocialEvents />} />
+        <Route path="/corporate-events" element={<CorporateEvents />} />
         <Route path="/corporates" element={<Corporatebooking />} />
+
         <Route path="/cookies" element={<Cookies />} />
         <Route path="/terms" element={<Terms />} />
         <Route path="/privacy" element={<Privacy />} />
@@ -117,6 +128,8 @@ const App = () => {
         <Route path="/about" element={<About />} />
         <Route path="/games/:slug" element={<DynamicGame />} />
         <Route path="/activities/:slug" element={<DynamicActivity />} />
+        {/* Catch-all for admin-created footer pages (e.g. /page/waiver, /page/accessibility) */}
+        <Route path="/page/:slug" element={<DynamicContentPage />} />
         <Route path="/coming-soon" element={<ComingSoon />} />
         <Route path="*" element={<NotFound />} />
         </Routes>

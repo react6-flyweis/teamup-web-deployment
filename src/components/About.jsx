@@ -8,6 +8,8 @@ import Footer from './Footer';
 import { motion } from "framer-motion";
 import { useContentPage } from '../hooks/useContentPage';
 import { parseHtmlToReact } from '../utils/htmlParser';
+import { useSiteContent, resolveImageUrl } from '../hooks/useSiteContent';
+import bg from '../assets/stepdown2.jpg';
 
 const duck = '/assets/about.svg'
 const texture = '/assets/texture.svg'
@@ -16,49 +18,58 @@ const map = '/assets/map.svg'
 const about2 = '/assets/about3.svg'
 
 const Duckpin = () => {
+  const { data: homeContentData } = useSiteContent('home');
+  const homeData = homeContentData?.content?.data || homeContentData?.data;
+  const homeMainBg = homeData?.mainBg || homeData?.hero?.mainBg;
+  const mainBg = homeMainBg ? resolveImageUrl(homeMainBg) : bg;
+
   const { data, isLoading, isError } = useContentPage('about-us');
   const content = data?.page?.content;
 
   return (
     <>
 {/* ... */}
-      <div className="relative md:h-screen w-full overflow-hidden">
-        <Navbar />
-        <div
-          style={{ backgroundImage: `url(${duck})` }}
-          className="absolute top-12 left-0 w-full h-full bg-cover bg-center object-cover z-0"
-        ></div>
+      <div className="relative w-full overflow-hidden h-dvh min-h-dvh bg-[#121212] flex flex-col">
+        <Navbar topBanner={homeData?.topBanner} />
 
-        <div className="absolute inset-0 bg-black bg-opacity-50 z-10"></div>
+        {/* Hero Body taking up only the remaining space below Navbar */}
+        <div className="relative flex-1 w-full overflow-hidden flex flex-col items-center justify-center">
+          <div
+            style={{ backgroundImage: `url(${duck})` }}
+            className="absolute inset-0 w-full h-full bg-cover bg-center object-cover z-0"
+          ></div>
 
-        {/* Content */}
-        <div className="relative z-20 flex flex-col items-center justify-center md:h-full py-20 text-center px-4 text-white">
-          <h1 style={{ fontFamily: 'Posterama2001W04' }} className="text-3xl md:text-[64px] font-semibold mb-4">
-            ABOUT US
-          </h1>
+          <div className="absolute inset-0 bg-black bg-opacity-50 z-10 pointer-events-none"></div>
 
-          <div className="mt-6 animate-bounce">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="w-8 h-8 md:w-10 md:h-10 text-white"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={3}
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M19 9l-7 7-7-7"
-              />
-            </svg>
+          {/* Content */}
+          <div className="relative z-20 flex flex-col items-center justify-center py-6 md:py-0 text-center px-4 text-white">
+            <h1 style={{ fontFamily: 'Posterama2001W04' }} className="text-3xl md:text-[64px] font-semibold mb-4">
+              ABOUT US
+            </h1>
+
+            <div className="mt-6 animate-bounce">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="w-8 h-8 md:w-10 md:h-10 text-white"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={3}
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </div>
           </div>
         </div>
       </div>
 
 
       <div className="w-full bg-fixed bg-cover bg-center"
-        style={{ backgroundImage: `url(${texture})` }}>
+        style={{ backgroundImage: `url(${mainBg})` }}>
 
         <section className="text-center pt-12 px-4">
           <h2 style={{ fontFamily: 'Posterama2001W04' }} className="text-xl md:text-[44px] font-bold text-[#292524] mb-4 uppercase leading-tight tracking-wide">

@@ -1,8 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useBooking } from '../../hooks/useBooking';
-import { useSiteContent } from '../../hooks/useSiteContent';
-import vid from '../../assets/videos/vid.mp4';
+import { useSiteContent, resolveImageUrl } from '../../hooks/useSiteContent';
 import bg from '../../assets/stepdown2.jpg';
 import Footer from '../Footer';
 import PromoModal from './PromoModal';
@@ -19,9 +18,8 @@ import SignupSection from './SignupSection';
 
 const logo = '/assets/logo.svg';
 const queenbg = '/assets/queenbg.svg';
-const king = '/assets/Stud.svg';
+const king = '/assets/Stud.png';
 const queen = '/assets/Doe.svg';
-const enochs2 = '/assets/enochs.svg';
 const bits = '/assets/bits.svg';
 const drinks = '/assets/drink.svg';
 
@@ -34,6 +32,9 @@ const Home = () => {
   const boomBundlesData = contentData?.boomBundles;
   const chooseGameSectionData = contentData?.chooseGameSection;
   const bitesEventsData = contentData?.bitesEvents;
+  const newsletterData = contentData?.newsletter;
+  const mainBg = contentData?.mainBg || contentData?.hero?.mainBg;
+  const bgImage = mainBg ? resolveImageUrl(mainBg) : bg;
 
   const [showModal, setShowModal] = useState(false);
   const [showModal1, setShowModal1] = useState(false);
@@ -108,7 +109,6 @@ const Home = () => {
   return (
     <>
       <Hero
-        vid={vid}
         handleClick={handleClick}
         heroData={heroData}
         topBanner={topBanner}
@@ -116,7 +116,7 @@ const Home = () => {
 
       <div
         className="w-full bg-fixed bg-cover bg-center pt-10"
-        style={{ backgroundImage: `url(${bg})` }}
+        style={{ backgroundImage: `url(${bgImage})` }}
       >
         {partyData.length > 0 && (
           <PartyCarousel
@@ -163,7 +163,9 @@ const Home = () => {
           nightsOutData={bitesEventsData?.nightsOut}
         />
 
-        <SignupSection enochs2={enochs2} />
+        {newsletterData?.isActive !== false && (
+          <SignupSection newsletterData={newsletterData} />
+        )}
 
         <PromoModal />
       </div>
