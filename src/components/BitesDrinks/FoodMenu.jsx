@@ -32,7 +32,7 @@ const FoodMenu = () => {
   const appetizersImg = resolveImageUrl(menuImages.appetizers || menuImages.appetizer);
 
   const currentImage = activeTab === 'flatbreads' ? flatbreadsImg : appetizersImg;
-  const currentTabLabel = activeTab === 'flatbreads' ? 'main course' : 'appetizers';
+  const currentTabLabel = activeTab === 'flatbreads' ? 'main course' : 'bites';
 
   return (
     <div className="min-h-screen bg-black">
@@ -55,8 +55,9 @@ const FoodMenu = () => {
                   : 'bg-black/60 text-white/80 hover:text-white hover:bg-black/80'
               }`}
             >
-              Appetizers
+              Bites
             </button>
+            {/* Main Course tab - commented out for now
             <button
               type="button"
               onClick={() => setActiveTab('flatbreads')}
@@ -68,6 +69,7 @@ const FoodMenu = () => {
             >
               Main Course
             </button>
+            */}
           </div>
 
           {/* Menu Image: Sized to full card width */}
