@@ -63,7 +63,7 @@ const DrinksMenu = () => {
                   : 'bg-black/60 text-white/80 hover:text-white hover:bg-black/80'
               }`}
             >
-              Beer
+              Beer/wine
             </button>
           </div>
 
